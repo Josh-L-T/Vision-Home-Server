@@ -25,6 +25,11 @@
    `nginx:1.31.10-trixie` image pinned by digest. Verified LAN isolation
    and cleanup. See the [NGINX test notes](../compose/nginx-test/README.md).
 
+10. Tested the local health-report assistant. A simulated Docker failure
+    produced a proposal for manual review. A live report showed SSH,
+    Docker, and Fail2ban active and produced no proposals. The assistant
+    runs locally and has no action execution.
+
 ## Current checkpoint
 
 Key-based SSH access from Ultron's Ubuntu VM is verified. UFW shows SSH as
