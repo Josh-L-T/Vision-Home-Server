@@ -1,58 +1,63 @@
 # Build Notes and Roadmap
 
-## Work completed
+## Getting Vision online
 
-1. Installed Debian directly on Vision and switched from installation-time
-   Wi-Fi to wired Ethernet.
-2. Configured SSH with a passphrase-protected Ed25519 key on Ultron.
-   Checked the SSH daemon configuration before reloading the service.
-3. Reestablished SSH access after replacing the home router.
-4. Confirmed UFW was active and Fail2ban was running.
-5. Installed Docker Engine and Compose. Created separate data and Compose
-   directories under `/opt/docker`.
-6. Completed Step 15B. The one-shot `hello-world` Compose test exited
-   with status `0`. Runtime `PortBindings={}` and cleanup were verified.
-   The validated configuration specified `network_mode: none`. The runtime
-   network mode was unrecorded. The image digest was recorded from the local
-   tag after cleanup.
-7. Upgraded Debian packages and rebooted into kernel
-   `6.12.118+deb13-amd64`. At the post-reboot check, SSH, UFW, Fail2ban,
-   Docker, and the health timer were active. APT showed no remaining
-   upgrades and `dpkg --audit` reported no issues.
-8. Verified a manual systemd health report under the dedicated
-   `vision-health` account. Enabled the daily timer for 09:00 UTC.
-9. Completed a temporary NGINX HTTPS test on loopback with the official
-   `nginx:1.31.10-trixie` image pinned by digest. Verified LAN isolation
-   and cleanup. See the [NGINX test notes](../compose/nginx-test/README.md).
+I installed Debian directly on Vision and moved it from Wi-Fi to Ethernet
+after setup. I configured SSH with a passphrase-protected Ed25519 key on
+Ultron, checked the SSH configuration before reloading the service, and
+tested the connection again after replacing my router.
 
-10. Tested the local health-report assistant. A simulated Docker failure
-    produced a proposal for manual review. A live report showed SSH,
-    Docker, and Fail2ban active and produced no proposals. The assistant
-    runs locally and has no action execution.
+SSH from Ultron's Ubuntu VM works with the key. UFW lists SSH as its only
+inbound allow rule, and the Fail2ban `sshd` jail is active. Root, password,
+and keyboard-interactive SSH logins are disabled.
 
-## Current checkpoint
+## Docker and system updates
 
-Key-based SSH access from Ultron's Ubuntu VM is verified. UFW shows SSH as
-the only inbound allow rule. The Fail2ban `sshd` jail is active, and the
-effective OpenSSH configuration enables public-key authentication and
-disables root, password, and keyboard-interactive login.
+I installed Docker Engine and Compose and created separate directories for
+Compose files and persistent data under `/opt/docker`.
 
-The first scheduled health report still needs journal verification. At the
-December 1 handoff, the next run was scheduled for December 2, 2026 at
-09:00 UTC (3:00 a.m. CST).
+For Step 15B, the one-shot `hello-world` Compose test exited with status
+`0`. Docker reported `PortBindings={}`, and the test resources were cleaned
+up. The Compose file specified `network_mode: none`. I still have only the
+configuration value for network mode. I recorded the image digest from the
+local tag after cleanup.
 
-## Running update plan
+After upgrading Debian, I rebooted into kernel `6.12.118+deb13-amd64` and
+checked that SSH, UFW, Fail2ban, Docker, and the health timer were all
+active. APT showed no updates left to install, and `dpkg --audit` reported
+no issues.
 
-| Milestone | Completion check |
-| --- | --- |
-| Verify scheduled health reporting | The journal shows a successful timer-triggered health report. |
-| Enable private SSH with Tailscale | Ultron opens a fresh key-based SSH session to Vision over the tailnet. LAN SSH remains available for recovery. |
-| Back up key files and test recovery | Selected configuration and project files are backed up to a separate destination. A sample restore matches the original. |
+## Health reporting
 
-## Later system plans
+The health report ran successfully under the dedicated `vision-health`
+account. The systemd timer is set for 09:00 UTC every day. On December 1,
+the next run was listed for December 2, 2026 at 3:00 a.m. CST. I still
+need to confirm that run in the journal.
 
-- Pilot Pi-hole on one client and verify DNS recovery before considering
-  network-wide use.
-- Evaluate private file sharing, a dashboard, a reverse proxy, and other
-  private network services as needs arise.
-- Explore an isolated lab for defensive monitoring and log analysis.
+I also tested the local health-report assistant. A simulated Docker failure
+produced a suggested action for me to review. When I fed it a live report
+showing SSH, Docker, and Fail2ban running normally, it had nothing to
+suggest. It runs locally and leaves any action to me.
+
+## NGINX test
+
+I ran a temporary HTTPS test on Vision with the official
+`nginx:1.31.10-trixie` image pinned by digest. I checked that Ultron couldn't
+reach the test over the LAN and verified cleanup afterward.
+[NGINX test notes](../compose/nginx-test/README.md)
+
+## What's next
+
+1. Check the systemd journal for the first scheduled health report.
+2. Set up Tailscale and test key-based SSH from Ultron while keeping LAN
+   access available.
+3. Back up selected configuration and project files to a separate
+   destination, then restore a sample and compare it with the original.
+
+## Later plans
+
+- Try Pi-hole on one device and make sure I can restore DNS before rolling
+  it out across the network.
+- Look at private file sharing, a dashboard, and a reverse proxy as the
+  server takes on more work.
+- Build an isolated lab for defensive monitoring and log analysis.
