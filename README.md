@@ -1,9 +1,9 @@
 # Vision | Debian Home Server
 
-Vision is my bare-metal Debian homelab for practicing Linux administration,
-networking, security, and service deployment. I manage it over SSH from
-Ultron, my Lenovo Windows 11 Pro laptop. This is an ongoing portfolio
-project for my Cyber Warrior Program.
+Vision is the home server I built to get hands-on practice with Debian,
+networking, and security during the Cyber Warrior Program. Debian runs
+directly on the hardware, and I manage it over SSH from Ultron, my Lenovo
+Windows 11 Pro laptop.
 
 ## Hardware
 
@@ -15,21 +15,21 @@ project for my Cyber Warrior Program.
 | Storage | Samsung 990 EVO 1 TB NVMe |
 | Cooling | NZXT Kraken X62 AIO |
 
-## Current status
+## Where things stand
 
-- Vision runs Debian on bare metal over wired Ethernet. Key-based OpenSSH
-  access from Ultron is verified.
-- UFW and the Fail2ban SSH jail are active. OpenSSH has root, password,
-  and keyboard-interactive login disabled.
-- Docker Compose Step 15B is complete. The one-shot test exited successfully
-  with no published ports, and the test resources were cleaned up.
-- Read-only health reporting passed a manual run. The daily timer is enabled
-  and its first scheduled report is pending verification.
-- A temporary NGINX service passed a loopback-only HTTPS test. The test
-  container and certificate were removed afterward.
+- Vision is connected by Ethernet. I use an SSH key to sign in from Ultron.
+  Root, password, and keyboard-interactive SSH logins are disabled.
+  UFW and the Fail2ban SSH jail are active.
+- The one-shot Docker Compose test (Step 15B) ran successfully with no
+  published ports. I cleaned up the test resources afterward.
+- The health report ran successfully by hand. The daily timer is enabled,
+  and I still need to check its first scheduled run.
+- I tested HTTPS with a temporary NGINX container. It served requests
+  from Vision itself, and Ultron couldn't reach it over the LAN.
+  The container and temporary certificate have been removed.
 
 ## Project files
 
 - [Build notes and roadmap](docs/build-notes.md)
-- [NGINX test notes](compose/nginx-test/README.md)
+- [NGINX HTTPS test notes](compose/nginx-test/README.md)
 - [Optional NGINX Compose example](compose/nginx-test/compose.yaml)
