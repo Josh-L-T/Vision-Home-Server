@@ -22,11 +22,12 @@ project for my Cyber Warrior Program.
 - The project log records root and password SSH login disabled.
 - UFW and Fail2ban were active at the last recorded checks.
 - Docker Engine and Compose are installed.
-- Step 15B is in progress. The next Compose check uses a one-shot container
-  with no published ports. The NGINX test is deferred pending security checks.
+- NGINX was installed and tested on Vision.
+- Step 15B tracks the separate one-shot Docker Compose check with no
+  published ports. Its result is pending.
 
 ## Project files
 
 - [Build notes and roadmap](docs/build-notes.md)
-- [Deferred NGINX test plan](compose/nginx-test/README.md)
+- [NGINX test notes](compose/nginx-test/README.md)
 - [Optional NGINX Compose example](compose/nginx-test/compose.yaml)
