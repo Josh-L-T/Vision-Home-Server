@@ -17,14 +17,16 @@ project for my Cyber Warrior Program.
 
 ## Current status
 
-- Vision runs Debian on bare metal and connects over wired Ethernet.
-- Ed25519 SSH access from Ultron was verified after a router change.
-- The project log records root and password SSH login disabled.
-- UFW and Fail2ban were active at the last recorded checks.
-- Docker Engine and Compose are installed.
-- NGINX was installed and tested on Vision.
-- Step 15B tracks the separate one-shot Docker Compose check with no
-  published ports. Its result is pending.
+- Vision runs Debian on bare metal over wired Ethernet. Key-based OpenSSH
+  access from Ultron is verified.
+- UFW and the Fail2ban SSH jail are active. OpenSSH has root, password,
+  and keyboard-interactive login disabled.
+- Docker Compose Step 15B is complete. The one-shot test exited successfully
+  with no published ports, and the test resources were cleaned up.
+- Read-only health reporting passed a manual run. The daily timer is enabled
+  and its first scheduled report is pending verification.
+- A temporary NGINX service passed a loopback-only HTTPS test. The test
+  container and certificate were removed afterward.
 
 ## Project files
 
