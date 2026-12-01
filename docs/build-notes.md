@@ -13,32 +13,30 @@
 
 ## Current checkpoint
 
-Step 15B remains open after the initial Compose validation error. NGINX
-deployment is deferred as of November 20, 2026. The November 18 upstream
-release addressed multiple vulnerabilities, including CVE-2026-123007 and
-CVE-2026-123633. The fixes start at NGINX 1.30.7 stable and 1.31.9 mainline.
-A successful NGINX deployment on Vision has yet to be confirmed.
-
-If the test container is already running, stop it and review the deployed
-version and any prior network exposure. The next Docker milestone is to
-validate a simple Compose file and run a one-shot `hello-world` service with
-no published ports.
-
-[NGINX release notice](https://nginx.org/2026.html) ·
-[CERT-EU advisory](https://cert.europa.eu/publications/security-advisories/2026-022)
+Step 15B remains open after the initial Compose validation error. SSH access
+from Ultron was verified again on December 1, 2026. The next Docker milestone
+is a one-shot `hello-world` Compose test with no published ports. NGINX
+deployment remains deferred pending the security review described in the
+[test plan](../compose/nginx-test/README.md).
 
 ## Running update plan
 
-1. Validate Docker Compose on Vision with a one-shot `hello-world` service
-   and no published ports.
-2. Set up Tailscale for private SSH access from Ultron to Vision.
-3. Automate read-only health checks for uptime, memory, disk usage, and service
-   status with a Python script and a systemd timer.
-4. Back up key configuration files and verify that they can be restored.
-5. Explore a monitoring assistant that summarizes health reports and requires
-   approval before making system changes.
-6. Revisit the optional NGINX test after verifying a patched official image
-   against the current advisories and reviewing the running Debian kernel
-   against Debian security guidance. Verify loopback-only access and remove
-   the container after testing. [Test plan](../compose/nginx-test/README.md) ·
-   [Debian kernel security tracker](https://security-tracker.debian.org/tracker/source-package/linux)
+| Milestone | Completion check |
+| --- | --- |
+| Validate Docker Compose | A one-shot `hello-world` service exits successfully with no published ports. |
+| Enable private SSH with Tailscale | Ultron opens a fresh key-based SSH session to Vision over the tailnet. LAN SSH remains available for recovery. |
+| Build read-only health checks | An unprivileged Python script reports uptime, memory, disk usage, and the state of OpenSSH, Docker, and Fail2ban. |
+| Schedule health reports | A systemd timer runs the checks and the first scheduled report appears in the journal. |
+| Back up key files and test recovery | Selected configuration and project files are backed up to a separate destination. A sample restore matches the original. |
+
+## Later system plans
+
+- Revisit the optional NGINX test after checking current advisories, the
+  official image, and Vision's Debian kernel. Verify loopback-only access and
+  remove the test container afterward. [Test plan](../compose/nginx-test/README.md) ·
+  [Debian kernel security tracker](https://security-tracker.debian.org/tracker/source-package/linux)
+- Pilot Pi-hole on one client and verify DNS recovery before considering
+  network-wide use.
+- Evaluate private file sharing, a dashboard, a reverse proxy, and other
+  private network services as needs arise.
+- Explore an isolated lab for defensive monitoring and log analysis.
