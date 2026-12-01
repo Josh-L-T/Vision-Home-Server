@@ -10,14 +10,14 @@
 4. Confirmed UFW was active and Fail2ban was running.
 5. Installed Docker Engine and Compose. Created separate data and Compose
    directories under `/opt/docker`.
+6. Installed and tested NGINX on Vision. See the
+   [NGINX test notes](../compose/nginx-test/README.md).
 
 ## Current checkpoint
 
-Step 15B remains open after the initial Compose validation error. SSH access
-from Ultron was verified again on December 1, 2026. The next Docker milestone
-is a one-shot `hello-world` Compose test with no published ports. NGINX
-deployment remains deferred pending the security review described in the
-[test plan](../compose/nginx-test/README.md).
+SSH access from Ultron was verified again on December 1, 2026. Step 15B
+tracks the separate one-shot `hello-world` Compose check with no published
+ports. Its result is pending.
 
 ## Running update plan
 
@@ -31,10 +31,6 @@ deployment remains deferred pending the security review described in the
 
 ## Later system plans
 
-- Revisit the optional NGINX test after checking current advisories, the
-  official image, and Vision's Debian kernel. Verify loopback-only access and
-  remove the test container afterward. [Test plan](../compose/nginx-test/README.md) ·
-  [Debian kernel security tracker](https://security-tracker.debian.org/tracker/source-package/linux)
 - Pilot Pi-hole on one client and verify DNS recovery before considering
   network-wide use.
 - Evaluate private file sharing, a dashboard, a reverse proxy, and other
