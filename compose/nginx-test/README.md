@@ -1,13 +1,10 @@
 # NGINX Compose Test
 
-**Deployment deferred as of November 20, 2026.** Step 15B can validate
-Docker Compose without pulling or starting NGINX. See the
-[project roadmap](../../docs/build-notes.md#current-checkpoint).
+NGINX was installed and tested on Vision. The deployment method, exact
+version, and test output are pending documentation. The Compose file in this
+directory is an optional example for repeating the test.
 
-If Vision already has a running `vision-nginx-test` container, stop the test
-and keep it offline while checking its image and any previous exposure.
-
-## When the test resumes
+## For a repeat test
 
 - Verify the current NGINX advisories and select a patched official image.
   The example uses `nginx:1.30.7-alpine`, which contains the November 18
