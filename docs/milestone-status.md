@@ -9,5 +9,7 @@
   health report run through systemd exited with status `0`.
 - **Pi-hole:** DNS lookups worked over UDP and TCP, a test domain was
   blocked, and one iPhone continued sending queries during the Wi-Fi pilot.
+- **Thermal protection:** The CPU and SSD monitor is active and enabled
+  at boot. Warning levels and graceful shutdown triggers passed simulation.
 
 [Build notes and roadmap](build-notes.md)
