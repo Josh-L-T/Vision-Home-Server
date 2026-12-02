@@ -69,8 +69,18 @@ from Ultron returned `200` with certificate validation enabled.
 I replaced the default NGINX welcome page with a Vision home page and
 verified that it loads in the browser over Tailscale.
 
+## Pi-hole pilot
+
+I checked Vision for DNS listeners and found TCP and UDP port 53 available
+at the time of the check. Docker Compose accepted the pilot configuration.
+The draft keeps the admin interface on loopback and disables Pi-hole DHCP.
+The pilot is awaiting deployment and testing on one device.
+
 ## What's next
 
+- Choose a test device, confirm its LAN address, and review how access to
+  the DNS listener will be limited before starting the pilot. Verify DNS
+  resolution, blocking, and rollback on that device.
 - Verify a scheduled health report while Vision is already running.
   Check the journal for the boot-time failure.
 - Resume the deferred backup and restore test when a separate destination
@@ -80,8 +90,6 @@ verified that it loads in the browser over Tailscale.
 
 ## Later plans
 
-- Try Pi-hole on one device and make sure I can restore DNS before rolling
-  it out across the network.
 - Look at private file sharing, a dashboard, and a reverse proxy as the
   server takes on more work.
 - Build an isolated lab for defensive monitoring and log analysis.
