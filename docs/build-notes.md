@@ -11,6 +11,13 @@ SSH from Ultron's Ubuntu VM works with the key. UFW lists SSH as its only
 inbound allow rule, and the Fail2ban `sshd` jail is active. Root, password,
 and keyboard-interactive SSH logins are disabled.
 
+## Remote access
+
+I enrolled Vision in my Tailscale network on December 2. The Tailscale
+service is running and enabled at boot, and SSH over the LAN still works.
+My first test from Ultron timed out. Windows had no Tailscale route to
+Vision at the time, so SSH from Ultron over Tailscale is still unverified.
+
 ## Docker and system updates
 
 I installed Docker Engine and Compose and created separate directories for
@@ -29,10 +36,12 @@ no issues.
 
 ## Health reporting
 
-The health report ran successfully under the dedicated `vision-health`
-account. The systemd timer is set for 09:00 UTC every day. On December 1,
-the next run was listed for December 2, 2026 at 3:00 a.m. CST. I still
-need to confirm that run in the journal.
+The health report runs under the dedicated `vision-health` account. The
+systemd timer is set for 09:00 UTC every day. Vision was off at the
+scheduled time on December 2, 2026. The timer caught up at 10:22 a.m. CST
+when Vision booted, and the report exited with status `1`. The script
+passed when run manually after startup. The failure may be related to
+service startup order. I still need to confirm the cause in the journal.
 
 I also tested the local health-report assistant. A simulated Docker failure
 produced a suggested action for me to review. When I fed it a live report
@@ -48,11 +57,13 @@ reach the test over the LAN and verified cleanup afterward.
 
 ## What's next
 
-1. Check the systemd journal for the first scheduled health report.
-2. Set up Tailscale and test key-based SSH from Ultron while keeping LAN
-   access available.
-3. Back up selected configuration and project files to a separate
-   destination, then restore a sample and compare it with the original.
+1. Verify a scheduled health report while Vision is already running.
+   Check the journal for the boot-time failure.
+2. Connect Ultron to the same Tailscale network and verify key-based SSH
+   to Vision over Tailscale.
+3. Choose a backup destination separate from Vision's internal SSD.
+   Back up the Compose configuration and health-report files, then
+   restore a sample and compare it with the original.
 
 ## Later plans
 
