@@ -19,13 +19,18 @@ The health report passed when I started it manually through systemd. An
 earlier run failed when the timer caught up after boot. I still need to
 verify a regular scheduled run while the server is already on.
 
+I added a thermal monitor for the CPU and SSD. It starts at boot, logs
+warnings, and can shut the server down gracefully if it stays too hot.
+The warning and shutdown behavior passed simulation.
+
 [Verified milestones](milestone-status.md) · [NGINX test notes](../compose/nginx-test/README.md)
 
 ## What’s next
 
 1. Verify that the daily health report runs successfully on its own.
-2. Add direct DNS and HTTPS checks to the report so it can catch a service
-   failure even when Docker is still running.
-3. Finish testing Pi-hole on one iPhone before adding another device.
+2. Test thermal warning notifications on iPhone and add an external
+   check that alerts me if the server stops checking in.
+3. Add direct DNS and HTTPS checks to the health report.
+4. Finish testing Pi-hole on one iPhone before adding another device.
 
 Backup and restore testing is on hold until I have a separate drive.
