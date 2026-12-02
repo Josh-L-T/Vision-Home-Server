@@ -54,20 +54,29 @@ produced a suggested action for me to review. When I fed it a live report
 showing SSH, Docker, and Fail2ban running normally, it had nothing to
 suggest. It runs locally and leaves any action to me.
 
-## NGINX test
+## Private HTTPS and the Vision home page
 
-I ran a temporary HTTPS test on Vision with the official
-`nginx:1.31.10-trixie` image pinned by digest. I checked that Ultron couldn't
-reach the test over the LAN and verified cleanup afterward.
+I first ran a temporary HTTPS test with the official
+`nginx:1.31.10-trixie` image pinned by digest. I checked that Ultron
+couldn't reach the test over the LAN and verified cleanup afterward.
 [NGINX test notes](../compose/nginx-test/README.md)
+
+On December 2, I deployed NGINX as a Docker Compose service. The backend
+listens on Vision's loopback interface at port 8080. Tailscale Serve
+handles HTTPS and limits access to my Tailscale network. An HTTPS request
+from Ultron returned `200` with certificate validation enabled.
+
+I replaced the default NGINX welcome page with a Vision home page and
+verified that it loads in the browser over Tailscale.
 
 ## What's next
 
-1. Verify a scheduled health report while Vision is already running.
-   Check the journal for the boot-time failure.
-2. Choose a backup destination separate from Vision's internal SSD.
-   Back up the Compose configuration and health-report files, then
-   restore a sample and compare it with the original.
+- Verify a scheduled health report while Vision is already running.
+  Check the journal for the boot-time failure.
+- Resume the deferred backup and restore test when a separate destination
+  is available. Back up the NGINX Compose configuration, home page files,
+  Tailscale Serve settings, and health-report files. Restore a sample and
+  compare it with the original.
 
 ## Later plans
 
