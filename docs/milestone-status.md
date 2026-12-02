@@ -1,26 +1,13 @@
-# Milestone Status
+# Verified Milestones
 
-## Step 15B — Docker Compose smoke test
+- **Docker Compose:** The Step 15B `hello-world` test exited with status
+  `0` and published no ports. I verified cleanup. The Compose file
+  specified `network_mode: none`.
+- **Private access:** Key-based SSH over Tailscale worked, and the NGINX
+  home page returned HTTP 200 over private HTTPS.
+- **Restart:** SSH, Pi-hole, and NGINX came back after a reboot. A manual
+  health report run through systemd exited with status `0`.
+- **Pi-hole:** DNS lookups worked over UDP and TCP, a test domain was
+  blocked, and one iPhone continued sending queries during the Wi-Fi pilot.
 
-Complete. The one-shot `hello-world` run exited with status `0`. Docker
-reported no published ports, and cleanup was verified. The Compose file
-declared `network_mode: none`. The runtime network mode was unrecorded.
-The image digest was checked from the local tag after cleanup.
-
-## Restart and health check
-
-I verified a clean restart. The core services, DNS filtering, and private
-home page recovered automatically. A manual systemd health report exited
-with status `0`.
-
-## Pi-hole pilot
-
-Pi-hole starts automatically and serves as the preferred DNS resolver
-on the server. I verified normal lookups and blocking, then confirmed
-that one iPhone continued sending DNS queries during the Wi-Fi pilot.
-Router and Tailscale DNS settings stayed as configured.
-
-## Next checkpoint
-
-Verify a timer-triggered health report, then add DNS and home-page checks
-to the report. Backup and restore testing remains deferred.
+[Build notes and roadmap](build-notes.md)
