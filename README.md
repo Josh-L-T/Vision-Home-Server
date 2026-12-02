@@ -22,8 +22,11 @@ Windows 11 Pro laptop.
   UFW and the Fail2ban SSH jail are active.
 - The one-shot Docker Compose test (Step 15B) ran successfully with no
   published ports. I cleaned up the test resources afterward.
-- The health report ran successfully by hand. The daily timer is enabled,
-  and I still need to check its first scheduled run.
+- Vision is connected to my Tailscale network, and SSH over the LAN still
+  works. I still need to verify SSH over Tailscale from Ultron.
+- The daily health timer ran when Vision booted after missing its scheduled
+  time on December 2. That report failed. A manual run after startup passed,
+  and I still need to verify a scheduled run while Vision is already on.
 - I tested HTTPS with a temporary NGINX container. It served requests
   from Vision itself, and Ultron couldn't reach it over the LAN.
   The container and temporary certificate have been removed.
