@@ -22,8 +22,9 @@ Windows 11 Pro laptop.
   UFW and the Fail2ban SSH jail are active.
 - The one-shot Docker Compose test (Step 15B) ran successfully with no
   published ports. I cleaned up the test resources afterward.
-- Vision is connected to my Tailscale network, and SSH over the LAN still
-  works. I still need to verify SSH over Tailscale from Ultron.
+- I verified key-based SSH to Vision over Tailscale from Ultron’s Ubuntu
+  VM, including a login started from Windows PowerShell through the VM.
+  SSH over the LAN still works.
 - The daily health timer ran when Vision booted after missing its scheduled
   time on December 2. That report failed. A manual run after startup passed,
   and I still need to verify a scheduled run while Vision is already on.
