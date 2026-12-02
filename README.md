@@ -28,9 +28,9 @@ Windows 11 Pro laptop.
 - The daily health timer ran when Vision booted after missing its scheduled
   time on December 2. That report failed. A manual run after startup passed,
   and I still need to verify a scheduled run while Vision is already on.
-- I tested HTTPS with a temporary NGINX container. It served requests
-  from Vision itself, and Ultron couldn't reach it over the LAN.
-  The container and temporary certificate have been removed.
+- Vision now serves a home page over private HTTPS. NGINX serves the page,
+  and Tailscale Serve makes it available to devices on my Tailscale
+  network. I verified HTTPS from Ultron and opened the page in a browser.
 
 ## Project files
 
