@@ -13,10 +13,15 @@ and keyboard-interactive SSH logins are disabled.
 
 ## Remote access
 
-I enrolled Vision in my Tailscale network on December 2. The Tailscale
-service is running and enabled at boot, and SSH over the LAN still works.
-My first test from Ultron timed out. Windows had no Tailscale route to
-Vision at the time, so SSH from Ultron over Tailscale is still unverified.
+I enrolled Vision in my Tailscale network on December 2 and verified
+key-based SSH from Ultron’s Ubuntu VM to Vision over Tailscale. I checked
+Vision’s SSH host key against the key I already trusted on the LAN. I also
+confirmed the two-hop login from Windows PowerShell through the Ubuntu VM.
+The Tailscale service is enabled at boot, and LAN SSH still works.
+
+Windows can reach Vision directly over Tailscale and verify its SSH host
+key. Direct login requires a Windows client key authorized on Vision. I use
+the Ubuntu VM’s existing key through the two-hop connection.
 
 ## Docker and system updates
 
@@ -41,7 +46,8 @@ systemd timer is set for 09:00 UTC every day. Vision was off at the
 scheduled time on December 2, 2026. The timer caught up at 10:22 a.m. CST
 when Vision booted, and the report exited with status `1`. The script
 passed when run manually after startup. The failure may be related to
-service startup order. I still need to confirm the cause in the journal.
+service startup order. I left the proposed systemd change unapplied while
+I wait to verify a scheduled run with Vision already powered on.
 
 I also tested the local health-report assistant. A simulated Docker failure
 produced a suggested action for me to review. When I fed it a live report
@@ -59,9 +65,7 @@ reach the test over the LAN and verified cleanup afterward.
 
 1. Verify a scheduled health report while Vision is already running.
    Check the journal for the boot-time failure.
-2. Connect Ultron to the same Tailscale network and verify key-based SSH
-   to Vision over Tailscale.
-3. Choose a backup destination separate from Vision's internal SSD.
+2. Choose a backup destination separate from Vision's internal SSD.
    Back up the Compose configuration and health-report files, then
    restore a sample and compare it with the original.
 
