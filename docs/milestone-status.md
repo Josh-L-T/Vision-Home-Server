@@ -1,15 +1,24 @@
 # Verified Milestones
 
-- **Docker Compose:** The Step 15B `hello-world` test exited with status
-  `0` and published no ports. I verified cleanup. The Compose file
-  specified `network_mode: none`.
-- **Private access:** Key-based SSH over Tailscale worked, and the NGINX
-  home page returned HTTP 200 over private HTTPS.
-- **Restart:** SSH, Pi-hole, and NGINX came back after a reboot. A manual
-  health report run through systemd exited with status `0`.
-- **Pi-hole:** DNS lookups worked over UDP and TCP, a test domain was
-  blocked, and one iPhone continued sending queries during the Wi-Fi pilot.
-- **Thermal protection:** The CPU and SSD monitor is active and enabled
-  at boot. Warning levels and graceful shutdown triggers passed simulation.
+## December 3, 2026
 
-[Build notes and roadmap](build-notes.md)
+- The scheduled systemd health report ran on its own and exited with
+  status `0`.
+- I tightened SSH access and verified fresh logins over the intended
+  paths. The SSH monitor recorded a test alert, and Fail2ban applied and
+  removed a block during a controlled test.
+- I upgraded Tailscale and confirmed that SSH and private HTTPS still
+  worked, Pi-hole resolved and blocked the expected test domains, and
+  systemd reported no failed units.
+
+## Earlier work
+
+- The Step 15B Docker Compose smoke test passed. It published no ports,
+  and I removed the test resources.
+- I set up a private NGINX home page over Tailscale and tested Pi-hole
+  on the server and one iPhone.
+- I verified that the core services recovered after a restart. The
+  CPU and SSD monitor starts at boot, and its warnings and shutdown
+  behavior passed simulation.
+
+[Roadmap](build-notes.md)
