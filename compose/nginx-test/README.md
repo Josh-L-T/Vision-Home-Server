@@ -1,9 +1,9 @@
 # NGINX HTTPS Test
 
-Before deploying the private home page, I tested NGINX in a temporary
-container with a local certificate. HTTPS worked on the server, and I
-confirmed that the test was unreachable from another device on the LAN.
-I removed the test container and certificate afterward.
+I used a temporary container and local certificate to verify that
+NGINX could serve HTTPS on the server. The test was unreachable from
+another device on the LAN. I removed the container and certificate
+afterward.
 
-The [Compose example](compose.yaml) is a small HTTP example for local use.
-The current HTTPS setup is covered in the [build notes](../../docs/build-notes.md).
+The [Compose example](compose.yaml) is for local HTTP testing.
+See [verified milestones](../../docs/milestone-status.md) for the deployed setup.
